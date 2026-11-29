@@ -1,0 +1,47 @@
+// require('dotenv').config({path: './.env'}) ye kaam krega lekin dekhne mai aacha nhi lag rha hai
+//import dotenv from "dotenv";
+
+import connectDB from "./db/index.js";
+
+// dotenv.config({
+//     path: "./.env"
+//})
+
+
+
+connectDB();
+console.log("Mongo URI loaded:", !!process.env.MONGODB_URI);
+
+
+
+
+
+
+
+/*
+import expreess from "express";
+const app = express();
+( async () =>{
+    try {
+        await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`);
+        app.on("error", (error) => {
+            console.log("ERRR: ", error);
+            throw error
+
+        })
+
+        app.listen(process.env.PORT, () =>{
+            console.log(`App is running on port ${process.env.PORT}`);
+
+        })
+    }
+    catch (error) {
+        console.error("Error connecting to MongoDB:", error);
+    }
+})()
+
+*/
+
+// function connectToDatabase() {}
+
+// connectToDatabase();
