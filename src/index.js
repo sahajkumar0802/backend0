@@ -1,16 +1,32 @@
 // require('dotenv').config({path: './.env'}) ye kaam krega lekin dekhne mai aacha nhi lag rha hai
-//import dotenv from "dotenv";
+import dotenv from "dotenv";
 
 import connectDB from "./db/index.js";
 
-// dotenv.config({
-//     path: "./.env"
-//})
+ dotenv.config({
+     path: "./.env"
+})
 
 
 
-connectDB();
-console.log("Mongo URI loaded:", !!process.env.MONGODB_URI);
+connectDB()
+
+.then(()=>{
+    app.listen(process.env.PORT || 8000,()=>{
+        console.log(`Server is running at port : ${process.env.PORT || 8000}`);
+    })
+
+     app.on("error", (error) => {
+        console.log("SERVER ERROR: ", error);
+    });
+})
+
+
+.catch((err)=>{
+    console.log("MONGO db connection failed !!!!! ", err);
+    
+})
+//console.log("Mongo URI loaded:", !!process.env.MONGODB_URI);
 
 
 
