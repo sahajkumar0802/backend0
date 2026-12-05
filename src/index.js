@@ -2,6 +2,7 @@
 import dotenv from "dotenv";
 
 import connectDB from "./db/index.js";
+import { app } from "./app.js"; // <-- Add this line (use `import app from "./app.js"` if you used `export default app`)
 
  dotenv.config({
      path: "./.env"
