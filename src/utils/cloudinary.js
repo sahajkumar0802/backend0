@@ -16,11 +16,13 @@ const uploadOnCloudinary = async (localFilePath) => {
 
         })
         //file has been uploaded successfully
-        console.log("File uploaded to Cloudinary:" ,response.url);
+        //console.log("File uploaded to Cloudinary:" ,response.url);
+        fs.unlikeSync(localFilePath) // remove the file from locally saved temporary file as the operation operation got success
         return response;
     
     }
     catch (error) {
+        console.log("CLOUDINARY ERROR:", error);
         fs.unlinkSync(localFilePath) // remove the file from locally saved temporary file as the operation operation got failed
         return null;
     }
